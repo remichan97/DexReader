@@ -1,5 +1,4 @@
 import { shell, app } from 'electron'
-import { is } from '@electron-toolkit/utils'
 
 // Thin wrapper over `shell.openExternal` from Electron that only allows certain URLs schemes (e.g., http, https, mailto)
 export async function openExternal(url: string): Promise<void> {
@@ -23,7 +22,7 @@ export async function openExternal(url: string): Promise<void> {
 export function restartApp(): void {
   //If in development mode, exit immediately, otherwise relaunch the app
   // In development mode, an app exit also terminates the local development server, so on next app launch it displays an empty window
-  if (!is.dev) {
+  if (!app.isPackaged) {
     app.relaunch()
   }
   app.releaseSingleInstanceLock() // Release the single instance lock before exiting
