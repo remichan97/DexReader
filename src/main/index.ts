@@ -88,6 +88,23 @@ app.whenReady().then(async () => {
     optimizer.watchWindowShortcuts(window)
   })
 
+  // Prevent multiple instances of the app, on Production builds only
+  if (app.isPackaged) {
+    const lockAcquired = app.requestSingleInstanceLock()
+    if (!lockAcquired) {
+      app.exit(0) // Force exit if another instance is already running
+    } else {
+      // Deal with the second instance trying to open
+      app.on('second-instance', () => {
+        const mainWindow = getMainWindow()
+        if (mainWindow) {
+          if (mainWindow.isMinimized()) mainWindow.restore()
+          mainWindow.focus()
+        }
+      })
+    }
+  }
+
   await initFileSystem()
 
   mainLog.info('[Main] Initializing database connection...')

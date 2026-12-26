@@ -135,6 +135,7 @@ export function registerAppSettingsHandlers(imageProxy?: ImageProxy): void {
       app.relaunch()
     }
     app.exit(0)
+    app.releaseSingleInstanceLock()
     return true
   })
 
@@ -152,6 +153,7 @@ export function registerAppSettingsHandlers(imageProxy?: ImageProxy): void {
    */
   wrapIpcHandler('app:restart', async () => {
     app.relaunch()
+    app.releaseSingleInstanceLock()
     app.exit(0)
   })
 

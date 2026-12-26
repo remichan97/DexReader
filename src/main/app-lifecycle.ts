@@ -23,6 +23,7 @@ export function setupAppLifecycle(imageProxy?: ImageProxy): void {
     if (process.platform !== 'darwin') {
       mainLog.info('[AppLifecycle] Non-macOS platform, initiating quit sequence')
       databaseConnection.close()
+      app.releaseSingleInstanceLock()
       app.quit()
     } else {
       mainLog.debug('[AppLifecycle] macOS platform, keeping app alive')
