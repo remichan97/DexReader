@@ -1,5 +1,4 @@
-import { app, shell } from 'electron'
-import { is } from '@electron-toolkit/utils'
+import { shell } from 'electron'
 import { AppSettings } from '../../../shared/types/settings/app-settings.type'
 import { mainLog } from '../../services/logging/main-logging.service'
 import { wrapIpcHandler } from '../wrap-handler'
@@ -8,6 +7,7 @@ import type { ImageProxy } from '../../api/proxy/image.proxy'
 import { settingsManager } from '../../settings/settings-manager'
 import { gatekeeperService } from '../../services/gatekeeper.service'
 import { isSettingsSectionKey, validateSection } from '../../settings/validators/section.validator'
+import { restartApp } from '../../utils/shell.util'
 
 export function registerAppSettingsHandlers(imageProxy?: ImageProxy): void {
   /**
@@ -131,11 +131,7 @@ export function registerAppSettingsHandlers(imageProxy?: ImageProxy): void {
     gatekeeperService.reset() // Also reset gatekeeper settings
 
     // In dev mode, just exit. In production, relaunch the app
-    if (!is.dev) {
-      app.relaunch()
-    }
-    app.exit(0)
-    app.releaseSingleInstanceLock()
+    restartApp()
     return true
   })
 
@@ -152,9 +148,7 @@ export function registerAppSettingsHandlers(imageProxy?: ImageProxy): void {
    * await window.app.restart()
    */
   wrapIpcHandler('app:restart', async () => {
-    app.relaunch()
-    app.releaseSingleInstanceLock()
-    app.exit(0)
+    restartApp()
   })
 
   /**

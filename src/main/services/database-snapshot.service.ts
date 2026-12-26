@@ -1,13 +1,13 @@
-import { settingsManager } from './../settings/settings-manager'
 import { SnapshotItemContract } from '@shared/contracts/services/download-snapshots/snapshot-item.contract'
 import { getSnapshotPath, validatePath } from '../filesystem/path-validator'
 import { SnapshotTrigger } from '@shared/enums/services/snapshot-trigger.enum'
 import { databaseConnection } from '../database/db-connection'
 import { secureFs } from '../filesystem/secure-fs'
-import { app } from 'electron'
 import { mainLog } from './logging/main-logging.service'
 import { dateToUnixTimestamp } from '../utils/timestamps.util'
 import path from 'node:path'
+import { settingsManager } from '../settings/settings-manager'
+import { restartApp } from '../utils/shell.util'
 
 class DatabaseSnapshotService {
   private readonly snapshotsDir = getSnapshotPath()
@@ -156,8 +156,7 @@ class DatabaseSnapshotService {
       mainLog.info(`[DatabaseSnapshotService] Successfully restored snapshot ${snapshotName}`)
 
       // Restart the app when everything is done. The app will re-open the database connection on startup.
-      app.relaunch()
-      app.exit(0)
+      restartApp()
     } catch (error) {
       mainLog.error(
         `[DatabaseSnapshotService] Failed to restore snapshot ${snapshotName}: ${error}`
