@@ -60,7 +60,7 @@ export class DiskCacheUtil {
       }
 
       const data = await secureFs.readFile(filePath)
-      mainLog.info('[DiskCache] Loaded cover from disk:', url)
+      mainLog.debug('[DiskCache] Loaded cover from disk:', url)
       return Buffer.isBuffer(data) ? data : Buffer.from(data)
     } catch (error) {
       mainLog.error('[DiskCache] Failed to load cover from disk:', url, error)
@@ -86,7 +86,7 @@ export class DiskCacheUtil {
         mangaRepo.updateCoverCachedDate([mangaId])
       }
 
-      mainLog.info('[DiskCache] Saved cover to disk:', url)
+      mainLog.debug('[DiskCache] Saved cover to disk:', url)
     } catch (error) {
       mainLog.error('[DiskCache] Failed to save cover to disk:', url, error)
     }
