@@ -8,6 +8,8 @@ import { mangaReaderOverrides } from './manga-reader-overrides.schema'
 import { readHistory } from './read-history.schema'
 import { chapterDownloads } from './chapter-downloads.schema'
 import { chapterProgress } from './chapter-progress.schema'
+import { scanlationGroup } from './scanlation-group.schema'
+import { chapterScanlationGroup } from './chapter-scanlation-group.schema'
 
 export const relations = defineRelations(
   {
@@ -19,7 +21,9 @@ export const relations = defineRelations(
     mangaReaderOverrides,
     readHistory,
     chapterDownloads,
-    chapterProgress
+    chapterProgress,
+    scanlationGroup,
+    chapterScanlationGroup
   },
   (r) => ({
     // Collection Relations
@@ -136,6 +140,25 @@ export const relations = defineRelations(
         from: r.chapterDownloads.chapterId,
         to: r.chapter.chapterId,
         alias: 'chapterDownloadChapter'
+      })
+    },
+    scanlationGroup: {
+      chapters: r.many.chapterScanlationGroup({
+        from: r.scanlationGroup.groupId,
+        to: r.chapterScanlationGroup.groupId,
+        alias: 'groupChapters'
+      })
+    },
+    chapterScanlationGroup: {
+      chapter: r.one.chapter({
+        from: r.chapterScanlationGroup.chapterId,
+        to: r.chapter.chapterId,
+        alias: 'chapter'
+      }),
+      group: r.one.scanlationGroup({
+        from: r.chapterScanlationGroup.groupId,
+        to: r.scanlationGroup.groupId,
+        alias: 'group'
       })
     }
   })
