@@ -2,6 +2,7 @@ import { downloadService } from './../../services/download.service'
 import { wrapIpcHandler } from '../wrap-handler'
 import { mainLog } from '../../services/logging/main-logging.service'
 import { DeleteChapterCommand } from '@shared/commands/services/delete-chapter.command'
+import { chapterDownloadsRepo } from 'src/main/database/repositories/chapter-downloads.repo'
 
 export function registerDownloadHandlers(): void {
   /**
@@ -44,6 +45,29 @@ export function registerDownloadHandlers(): void {
    * downloads.forEach(d => console.log(`${d.mangaId}: ${d.status} ${d.progress}%`))\n   */
   wrapIpcHandler('download:get-all-downloads', async () => {
     return downloadService.getAllDownloads()
+  })
+
+  /**
+   * Get all downloaded chapters for a specific manga.
+   *
+   * Returns list of downloaded chapters filtered by manga ID. Used in
+   * DownloadsView to display downloads for a particular manga.
+   *
+   * @param mangaId - MangaDex manga UUID
+   * @returns Promise<Array<{chapterId: string, status: string, progress: number, ...}>> - Downloads for the specified manga
+   * @throws {TypeError} - If mangaId is not a string
+   *
+   * @example
+   * // Get downloads for a specific manga
+   * const mangaDownloads = await window.api.getDownloadsByManga('manga123...')
+   * mangaDownloads.forEach(d => console.log(`${d.chapterId}: ${d.status} ${d.progress}%`))
+   */
+  wrapIpcHandler('download:get-by-manga', async (_, mangaId: unknown) => {
+    if (typeof mangaId !== 'string') {
+      throw new TypeError('Invalid mangaId for getting downloads by manga')
+    }
+
+    return chapterDownloadsRepo.filterDownloadsByMangaId(mangaId)
   })
 
   /**

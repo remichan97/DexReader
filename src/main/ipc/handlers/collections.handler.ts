@@ -26,6 +26,23 @@ export function registerCollectionsHandlers(): void {
   })
 
   /**
+   * Get all manga across all collections.
+   *
+   * Retrieves all manga items that are part of any collection. Used to display
+   * collection contents in bulk or for caching purposes.
+   *
+   * @returns Promise<Array<{collectionId: number, mangaId: string}>> - All collection items
+   *
+   * @example
+   * // Get all collection items
+   * const items = await window.api.getAllCollectionManga()
+   * items.forEach(i => console.log(`Collection ${i.collectionId}: ${i.mangaId}`))
+   */
+  wrapIpcHandler('collections:get-all-manga', async () => {
+    return collectionRepo.getAllCollectionItems()
+  })
+
+  /**
    * Get manga in a specific collection.
    *
    * Retrieves manga belonging to a collection with custom sort order. Used in

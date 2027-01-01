@@ -70,6 +70,7 @@ import { SnapshotItemContract } from '@shared/contracts/services/download-snapsh
 import { HistoryEventMetadataContract } from '@shared/contracts/database/history/history-event-metadata.contract'
 import { GetActiveDatesCommand } from '@shared/commands/repositories/history/get-active-dates.command'
 import { ChangelogPayload } from '@shared/contracts/changelog/changelog-payload.contract'
+import { CollectionItemContract } from '@shared/contracts/database/collections/collection-item.contract'
 
 // Re-export types for renderer use
 export type { IpcResponse } from './ipc.types'
@@ -247,6 +248,7 @@ interface Library {
 interface Collections {
   getAllCollections: () => Promise<IpcResponse<CollectionContract[]>>
   getMangaInCollection: (collectionId: number) => Promise<IpcResponse<string[]>>
+  getAllCollectionItems: () => Promise<IpcResponse<CollectionItemContract[]>>
   getCollectionsByManga: (mangaId: string) => Promise<IpcResponse<CollectionContract[]>>
   createCollection: (command: CreateCollectionCommand) => Promise<IpcResponse<number>>
   updateCollection: (command: UpdateCollectionCommand) => Promise<IpcResponse<void>>
@@ -296,6 +298,7 @@ interface DexReader {
 interface Downloads {
   deleteChapter: (options: DeleteChapterCommand) => Promise<IpcResponse<void>>
   getAllDownloads: () => Promise<IpcResponse<ChapterDownloadContract[]>>
+  getDownloadsByManga: (mangaId: string) => Promise<IpcResponse<ChapterDownloadContract[]>>
   clearCompleted: () => Promise<IpcResponse<number>>
   getDownload: (chapterId: string) => Promise<IpcResponse<ChapterDownloadContract | undefined>>
   getStorageInfo: () => Promise<IpcResponse<StorageDataContract>>

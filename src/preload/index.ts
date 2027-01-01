@@ -238,6 +238,7 @@ const collections = {
   getAllCollections: () => ipcRenderer.invoke('collections:get-all'),
   getMangaInCollection: (collectionId: number) =>
     ipcRenderer.invoke('collections:get-manga', collectionId),
+  getAllCollectionItems: () => ipcRenderer.invoke('collections:get-all-manga'),
   getCollectionsByManga: (mangaId: string) =>
     ipcRenderer.invoke('collections:get-by-manga', mangaId),
   createCollection: (command: CreateCollectionCommand) =>
@@ -287,6 +288,8 @@ const downloads = {
   deleteChapter: (options: DeleteChapterCommand) =>
     ipcRenderer.invoke('download:delete-chapter', options),
   getAllDownloads: () => ipcRenderer.invoke('download:get-all-downloads'),
+  getDownloadsByManga: (mangaId: string) =>
+    ipcRenderer.invoke('download:get-downloads-by-manga', mangaId),
   getStorageInfo: () => ipcRenderer.invoke('download:storage-stats'),
   clearCompleted: () => ipcRenderer.invoke('download:clear-completed'),
   getDownload: (chapterId: string) => ipcRenderer.invoke('download:get-download', chapterId),
