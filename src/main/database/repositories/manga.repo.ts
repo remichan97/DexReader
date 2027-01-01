@@ -201,7 +201,7 @@ class MangaRepository {
         .where(and(...condition))
         .groupBy(manga.mangaId)
         .$dynamic()
-        .limit(options.limit ?? 100)
+        .limit(options.limit ?? 0)
         .offset(options.offset ?? 0)
     )
 
