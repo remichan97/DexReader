@@ -204,7 +204,7 @@ export class ImageProxy {
         size: buffer.length,
         lastAccessed: now
       })
-      await diskCacheUtil.saveCoverToDisk(url, buffer) // Save cover to disk cache as well
+      void diskCacheUtil.saveCoverToDisk(url, buffer) // Save cover to disk cache as well
     } else if (buffer.length < 5 * 1024 * 1024) {
       // Only cache chapter images < 5MB
       this.chapterCache.set(url, {

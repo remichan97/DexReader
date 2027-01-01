@@ -8,6 +8,7 @@ import { settingsManager } from '../../settings/settings-manager'
 
 export class DiskCacheUtil {
   private readonly coverCachePath = getCachedCoverPath()
+  private isEvicting = false
 
   async initCachePath(): Promise<void> {
     try {
@@ -136,6 +137,11 @@ export class DiskCacheUtil {
 
   // Assert whether the cache size exceeds the limit and evict old files if necessary
   private async enforceDiskCacheLimit(): Promise<void> {
+    if (this.isEvicting) {
+      mainLog.info('[DiskCache] Eviction already in progress, skipping.')
+      return
+    }
+    this.isEvicting = true
     try {
       const maxCacheSize = await this.getMaxCacheSize()
       const mangaIdToBeEvicted: string[] = []
@@ -143,6 +149,7 @@ export class DiskCacheUtil {
       // If maxCacheSize is 0, it means the user has allowed unlimited cache, so we skip eviction
       if (maxCacheSize === 0) {
         mainLog.info('[DiskCache] Unlimited cache size configured, skipping eviction.')
+        this.isEvicting = false
         return
       }
 
@@ -161,6 +168,7 @@ export class DiskCacheUtil {
 
       // We're still within the limit, no eviction needed
       if (totalSize < maxCacheSize) {
+        this.isEvicting = false
         return
       }
 
@@ -193,6 +201,9 @@ export class DiskCacheUtil {
       mainLog.info('[DiskCache] Enforced disk cache limit. Current size:', currentSize)
     } catch (error) {
       mainLog.error('[DiskCache] Failed to enforce disk cache limit:', error)
+    } finally {
+      // Reset the eviction flag to allow future evictions
+      this.isEvicting = false
     }
   }
 
