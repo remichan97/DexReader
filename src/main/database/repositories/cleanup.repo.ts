@@ -4,6 +4,7 @@ import {
   chapter,
   chapterDownloads,
   chapterProgress,
+  chapterScanlationGroup,
   collectionItems,
   collections,
   manga,
@@ -11,6 +12,7 @@ import {
   mangaReaderOverrides,
   readHistory,
   readingStatistics,
+  scanlationGroup,
   searchPresets
 } from '../schemas'
 import path from 'node:path'
@@ -50,6 +52,8 @@ class CleanUpRepository {
       tx.delete(manga).run()
       tx.delete(readingStatistics).run()
       tx.delete(searchPresets).run()
+      tx.delete(scanlationGroup).run()
+      tx.delete(chapterScanlationGroup).run()
 
       //Reset identity counters for autoincrement primary keys
       tx.run(sql`DELETE FROM sqlite_sequence`)
