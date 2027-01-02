@@ -71,6 +71,7 @@ import { HistoryEventMetadataContract } from '@shared/contracts/database/history
 import { GetActiveDatesCommand } from '@shared/commands/repositories/history/get-active-dates.command'
 import { ChangelogPayload } from '@shared/contracts/changelog/changelog-payload.contract'
 import { CollectionItemContract } from '@shared/contracts/database/collections/collection-item.contract'
+import { ScanlationGroupContract } from '@shared/contracts/database/scanlation-groups/scanlation-group.contract'
 
 // Re-export types for renderer use
 export type { IpcResponse } from './ipc.types'
@@ -391,6 +392,12 @@ interface ChangelogSet {
   openExternal: (url: string) => Promise<IpcResponse<void>>
 }
 
+interface ScanlationGroups {
+  getAvoided: () => Promise<IpcResponse<ScanlationGroupContract[]>>
+  avoid: (groupIds: string[]) => Promise<IpcResponse<void>>
+  unavoid: (groupIds: string[]) => Promise<IpcResponse<void>>
+}
+
 declare global {
   interface Window {
     electron: ElectronAPI
@@ -413,6 +420,7 @@ declare global {
     snapshots: Snapshots
     readHistory: ReadHistory
     changelog: ChangelogSet
+    scanlationGroups: ScanlationGroups
   }
 
   // `Window` augmentation above only types `window.<api>` - DOM lib types `window` as
@@ -441,4 +449,5 @@ declare global {
   var snapshots: Snapshots
   var readHistory: ReadHistory
   var changelog: ChangelogSet
+  var scanlationGroups: ScanlationGroups
 }

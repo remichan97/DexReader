@@ -410,6 +410,12 @@ const readHistory = {
   getRecentEvents: (limit: number) => ipcRenderer.invoke('history:get-recent-events', limit)
 }
 
+const scanlationGroups = {
+  getAvoided: () => ipcRenderer.invoke('scanlation-group:get-avoided'),
+  avoid: (groupIds: string[]) => ipcRenderer.invoke('scanlation-group:avoid', groupIds),
+  unavoid: (groupIds: string[]) => ipcRenderer.invoke('scanlation-group:unavoid', groupIds)
+}
+
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
 // just add to the DOM global.
@@ -434,6 +440,7 @@ if (process.contextIsolated) {
     contextBridge.exposeInMainWorld('gatekeeper', gatekeeper)
     contextBridge.exposeInMainWorld('snapshots', snapshots)
     contextBridge.exposeInMainWorld('readHistory', readHistory)
+    contextBridge.exposeInMainWorld('scanlationGroups', scanlationGroups)
   } catch (error) {
     console.error(error)
   }
@@ -457,4 +464,5 @@ if (process.contextIsolated) {
   globalThis.gatekeeper = gatekeeper
   globalThis.snapshots = snapshots
   globalThis.readHistory = readHistory
+  globalThis.scanlationGroups = scanlationGroups
 }
